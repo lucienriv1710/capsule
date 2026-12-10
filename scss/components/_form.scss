@@ -1,0 +1,100 @@
+@use "../abstracts" as *;
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+  padding: 1.5rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: 8px 8px 0 rgba(36, 49, 40, 0.08);
+
+  @media (min-width: $bp-md) {
+    padding: 2rem;
+  }
+
+  &__row {
+    display: grid;
+    gap: 1.25rem;
+
+    @media (min-width: $bp-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  &__label {
+    font-weight: 600;
+    padding: 0;
+  }
+
+  &__hint {
+    margin: 0;
+    font-size: 0.875rem;
+    color: $muted;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 0;
+    border-bottom: 1.5px solid $ink;
+    border-radius: 0;
+    background: $white;
+    color: $ink;
+    font: inherit;
+
+    &:focus {
+      border-color: $ink;
+    }
+
+    &[readonly] {
+      background: $paper;
+      color: $muted;
+    }
+  }
+
+  textarea.form__input {
+    height: 9rem;
+  }
+}
+
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.theme-option {
+  position: relative;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  &__label {
+    display: block;
+    padding: 0.75rem;
+    border: 1px solid $line;
+    font-weight: 600;
+    text-align: center;
+  }
+}

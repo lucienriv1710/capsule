@@ -1,0 +1,74 @@
+@use "../abstracts" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-text;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: $ink;
+  background: $paper;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(36, 49, 40, 0.035) 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 60%, rgba(36, 49, 40, 0.025) 0 1px, transparent 1px);
+  background-size: 17px 19px, 23px 29px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-title;
+  line-height: 1.05;
+  margin: 0 0 0.55em;
+}
+
+h1 {
+  font-size: clamp(2.35rem, 7vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 65ch;
+}
+
+a {
+  color: $ink;
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid $focus;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: $ink;
+  color: $white;
+  border-radius: $radius;
+
+  &:focus {
+    top: 1rem;
+  }
+}

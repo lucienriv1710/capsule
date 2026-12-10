@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.65rem 1.15rem;
+  border: 1.5px solid $ink;
+  border-radius: $radius;
+  background: $ink;
+  color: $white;
+  font: 600 1rem $font-text;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 $line;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+
+  &:hover {
+    background: $white;
+    color: $ink;
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 $line;
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $ink;
+
+    &:hover {
+      background: $ink;
+      color: $white;
+    }
+  }
+}

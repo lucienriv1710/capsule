@@ -1,0 +1,136 @@
+@use "../abstracts" as *;
+
+.capsule {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  height: 100%;
+  padding: 1.35rem;
+  border-radius: $radius;
+
+  &__title {
+    margin: 0;
+    font-size: 1.55rem;
+    letter-spacing: -0.025em;
+  }
+
+  &__meta,
+  &__opening-date,
+  &__created {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  &__author,
+  &__recipient {
+    font-weight: 600;
+  }
+
+  &__theme {
+    margin: 0;
+    color: $muted;
+    font-size: 0.9rem;
+  }
+
+  &__link {
+    margin-top: auto;
+    align-self: flex-start;
+    margin-bottom: 0.1rem;
+    padding-top: 0.8rem;
+    font-weight: 600;
+  }
+
+  &--sealed {
+    background: $ink;
+    color: $white;
+    border: 1px solid $ink;
+
+    .capsule__meta,
+    .capsule__opening-date {
+      color: #d9dbcF;
+    }
+
+    .capsule__link {
+      color: $white;
+    }
+  }
+
+  &__status {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__countdown {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+  }
+
+  &__countdown-value {
+    display: block;
+    font-family: $font-title;
+    font-size: 2.7rem;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  &--open {
+    background: $white;
+    border: 1px solid $ink;
+
+    .capsule__meta,
+    .capsule__opening-date,
+    .capsule__created {
+      color: $muted;
+    }
+  }
+
+  &__message {
+    margin: 0.5rem 0;
+    padding: 0.85rem 1rem;
+    border-radius: 0;
+    background: $paper;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &--detail {
+    padding: 1.5rem;
+
+    @media (min-width: $bp-md) {
+      padding: 2.25rem;
+    }
+
+    .capsule__title {
+      font-size: 1.75rem;
+    }
+
+    .capsule__countdown-value {
+      font-size: 3rem;
+    }
+  }
+}
+
+.countdown {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0.5rem 0 1rem;
+
+  &__unit {
+    font-family: $font-title;
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__label {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: $font-text;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #c9d3e3;
+  }
+}
