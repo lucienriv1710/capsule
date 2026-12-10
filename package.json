@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "sass scss/main.scss css/main.css --no-source-map --style=expanded",
+    "build": "mkdir -p public/css && sass scss/main.scss public/css/main.css --no-source-map --style=expanded",
     "watch": "sass scss/main.scss css/main.css --watch --no-source-map"
   },
   "devDependencies": {
